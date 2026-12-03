@@ -34,11 +34,11 @@ int main(int argc, char *argv[], char *envp[])
      * See: /usr/src/linux/Documentation/prctl/no_new_privs.txt
      */
     if (prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) == -1) {
-        fprintf(stderr, "Error: no_new_privs = %s", strerror(errno));
-        exit(EXIT_FAILURE);
+	fprintf(stderr, "Error: no_new_privs = %s", strerror(errno));
+	exit(EXIT_FAILURE);
     }
     fprintf(stderr, "no_new_privs = %d\n",
-            prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0));
+	    prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0));
 
     buf = getenv("X_NICE");
     if (buf == NULL) {
@@ -64,8 +64,8 @@ int main(int argc, char *argv[], char *envp[])
 
     /* Lets try to make it run faster */
     if (setpriority(PRIO_PROCESS, 0, i) == -1) {
-	fprintf(stderr, "Failed to set nice valve %d - %s\n", i,
-		strerror(errno));
+        // Equivalent to: fprintf(stderr, "Failed to open file: %s\n", strerror(errno));
+        fprintf(stderr, "Failed to set nice valve %d: %m\n", i);
 	fprintf(stderr, "Defaulting to: 0.\n");
 	i = 0;
     }
@@ -76,7 +76,7 @@ int main(int argc, char *argv[], char *envp[])
     /* Lets fire up the basterd */
     if (execve(prog, argv, envp) == -1) {
 	fprintf(stderr, "Failed to exec %s - %s\n", prog, strerror(errno));
-	exit(1);
+	exit(EXIT_FAILURE);
     }
 
     return 0;
