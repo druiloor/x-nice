@@ -34,24 +34,24 @@ int main(int argc, char *argv[], char *envp[])
      * See: /usr/src/linux/Documentation/prctl/no_new_privs.txt
      */
     if (prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) == -1) {
-	fprintf(stderr, "Error: no_new_privs = %s", strerror(errno));
-	exit(EXIT_FAILURE);
+		fprintf(stderr, "Error: no_new_privs = %s", strerror(errno));
+		exit(EXIT_FAILURE);
     }
     fprintf(stderr, "no_new_privs = %d\n",
 	    prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0));
 
     buf = getenv("X_NICE");
     if (buf == NULL) {
-	fprintf(stderr, "X_NICE is unset\n");
-	fprintf(stderr, "Defaulting to: 0\n");
-	i = 0;
+		fprintf(stderr, "X_NICE is unset\n");
+		fprintf(stderr, "Defaulting to: 0\n");
+		i = 0;
     } else {
-	i = atoi(&buf[0]);
-	if ((i < -20) || (i > 19)) {
-	    fprintf(stderr, "X_NICE must be between -20 and 19\n");
-	    fprintf(stderr, "Defaulting to: 0\n");
-	    i = 0;
-	}
+		i = atoi(&buf[0]);
+		if ((i < -20) || (i > 19)) {
+	    	fprintf(stderr, "X_NICE must be between -20 and 19\n");
+	    	fprintf(stderr, "Defaulting to: 0\n");
+	    	i = 0;
+		}
     }
 
     /* See if we where called correctly */
