@@ -56,18 +56,18 @@ int main(int argc, char *argv[], char *envp[])
 
     /* See if we where called correctly */
     if ((i < 0) && (geteuid() != 0)) {
-	fprintf(stderr, "Error - X_NICE = %d,  you're not root.", i);
-	fprintf(stderr, "Try setting this wrapper SUID to root.");
-	fprintf(stderr, "Defaulting to: 0.\n");
-	i = 0;
+		fprintf(stderr, "Error - X_NICE = %d,  you're not root.", i);
+		fprintf(stderr, "Try setting this wrapper SUID to root.");
+		fprintf(stderr, "Defaulting to: 0.\n");
+		i = 0;
     }
 
     /* Lets try to make it run faster */
     if (setpriority(PRIO_PROCESS, 0, i) == -1) {
         // Equivalent to: fprintf(stderr, "Failed to open file: %s\n", strerror(errno));
         fprintf(stderr, "Failed to set nice valve %d: %m\n", i);
-	fprintf(stderr, "Defaulting to: 0.\n");
-	i = 0;
+		fprintf(stderr, "Defaulting to: 0.\n");
+		i = 0;
     }
 
     /* Tell the viewers wat is going to happen */
@@ -75,8 +75,8 @@ int main(int argc, char *argv[], char *envp[])
 
     /* Lets fire up the basterd */
     if (execve(prog, argv, envp) == -1) {
-	fprintf(stderr, "Failed to exec %s - %s\n", prog, strerror(errno));
-	exit(EXIT_FAILURE);
+		fprintf(stderr, "Failed to exec %s - %s\n", prog, strerror(errno));
+		exit(EXIT_FAILURE);
     }
 
     return 0;
